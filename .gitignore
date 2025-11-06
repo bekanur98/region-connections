@@ -1,0 +1,26 @@
+# Node modules
+node_modules/
+
+# База данных
+backend/database.db
+
+# Загруженные файлы
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Логи
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env

@@ -1,0 +1,331 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  color: white;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-size: 2.5em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.main-content {
+  display: flex;
+  gap: 15px;
+  height: calc(100vh - 150px);
+}
+
+.sidebar {
+  width: 320px;
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  overflow-y: auto;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.map-container {
+  flex: 1;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+.section {
+  margin-bottom: 25px;
+}
+
+.section h2 {
+  color: #667eea;
+  margin-bottom: 12px;
+  font-size: 1.2em;
+}
+
+.section h3 {
+  color: #764ba2;
+  margin: 12px 0 8px 0;
+  font-size: 1em;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: all 0.3s;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-small {
+  padding: 6px 12px;
+  font-size: 0.9em;
+  width: auto;
+}
+
+.btn-danger {
+  background: #e74c3c;
+  color: white;
+  padding: 5px 10px;
+  font-size: 0.9em;
+}
+
+.btn-danger:hover {
+  background: #c0392b;
+}
+
+input[type="text"],
+input[type="file"],
+textarea {
+  width: 100%;
+  padding: 8px;
+  margin: 4px 0;
+  border: 2px solid #e0e0e0;
+  border-radius: 5px;
+  font-size: 0.9em;
+  transition: border-color 0.3s;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.company-item {
+  padding: 12px;
+  margin: 8px 0;
+  background: #f8f9fa;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-left: 4px solid #667eea;
+}
+
+.company-item:hover {
+  background: #e9ecef;
+  transform: translateX(5px);
+}
+
+.company-item.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.company-item h3 {
+  margin: 0 0 4px 0;
+  color: inherit;
+  font-size: 1em;
+}
+
+.company-item p {
+  font-size: 0.85em;
+  color: inherit;
+  opacity: 0.8;
+}
+
+.couple-item {
+  padding: 12px;
+  margin: 8px 0;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border-left: 4px solid #764ba2;
+}
+
+.couple-item .person {
+  margin: 5px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.couple-item .person img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.couple-item .arrow {
+  text-align: center;
+  color: #667eea;
+  font-size: 1.2em;
+  margin: 5px 0;
+}
+
+/* Автокомплит */
+.autocomplete-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.autocomplete-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 2px solid #667eea;
+  border-top: none;
+  border-radius: 0 0 5px 5px;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 100;
+  display: none;
+}
+
+.autocomplete-results.show {
+  display: block;
+}
+
+.autocomplete-item {
+  padding: 10px;
+  cursor: pointer;
+  font-size: 0.9em;
+  border-bottom: 1px solid #e0e0e0;
+  transition: background 0.2s;
+}
+
+.autocomplete-item:last-child {
+  border-bottom: none;
+}
+
+.autocomplete-item:hover {
+  background: #f0f4ff;
+}
+
+.autocomplete-item.selected {
+  background: #667eea;
+  color: white;
+}
+
+.autocomplete-item .location-name {
+  font-weight: 600;
+  color: #667eea;
+}
+
+.autocomplete-item:hover .location-name,
+.autocomplete-item.selected .location-name {
+  color: white;
+}
+
+.autocomplete-item .location-type {
+  font-size: 0.8em;
+  color: #666;
+  margin-top: 2px;
+}
+
+/* Модальное окно */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  background-color: white;
+  margin: 15% auto;
+  padding: 30px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 20px;
+}
+
+.close:hover {
+  color: #000;
+}
+
+/* Стили для popup на карте */
+.leaflet-popup-content {
+  text-align: center;
+}
+
+.leaflet-popup-content img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 10px 0;
+}
+
+.leaflet-popup-content h3 {
+  margin: 10px 0 5px 0;
+  color: #667eea;
+}
+
+.leaflet-popup-content p {
+  margin: 5px 0;
+  color: #666;
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+  .main-content {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .sidebar {
+    width: 100%;
+    max-height: 500px;
+  }
+
+  .map-container {
+    height: 500px;
+  }
+}

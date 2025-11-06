@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Связи регионов через браки</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Одна большая семья</h1>
+    </header>
+
+    <div class="main-content">
+      <!-- Панель управления -->
+      <div class="sidebar">
+        <div class="section">
+          <h2>Компании</h2>
+          <div id="companies-list"></div>
+          <button id="add-company-btn" class="btn btn-primary">+ Создать компанию</button>
+        </div>
+
+        <div class="section" id="couple-section" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 id="couple-form-title">Добавить пару</h2>
+            <button id="cancel-edit-btn" class="btn btn-small" style="display: none; background: #95a5a6;">Отменить</button>
+          </div>
+          <form id="couple-form">
+            <h3>Человек 1</h3>
+            <input type="text" id="person1-name" placeholder="Имя" required>
+            <div class="autocomplete-wrapper">
+              <input type="text" id="person1-region" placeholder="Начните вводить город или страну..." required autocomplete="off">
+              <div id="autocomplete-results-1" class="autocomplete-results"></div>
+            </div>
+            <button type="button" id="pick-location1-btn" class="btn btn-small" style="background: #9b59b6; color: white; margin-top: 5px;">📍 Выбрать на карте</button>
+            <div id="person1-coords-display" style="font-size: 0.8em; color: #666; margin: 5px 0;"></div>
+            <input type="file" id="person1-photo" accept="image/*">
+            <div id="person1-current-photo" style="margin: 5px 0;"></div>
+
+            <h3>Человек 2</h3>
+            <input type="text" id="person2-name" placeholder="Имя" required>
+            <div class="autocomplete-wrapper">
+              <input type="text" id="person2-region" placeholder="Начните вводить город или страну..." required autocomplete="off">
+              <div id="autocomplete-results-2" class="autocomplete-results"></div>
+            </div>
+            <button type="button" id="pick-location2-btn" class="btn btn-small" style="background: #9b59b6; color: white; margin-top: 5px;">📍 Выбрать на карте</button>
+            <div id="person2-coords-display" style="font-size: 0.8em; color: #666; margin: 5px 0;"></div>
+            <input type="file" id="person2-photo" accept="image/*">
+            <div id="person2-current-photo" style="margin: 5px 0;"></div>
+
+            <h3>Цвет линии</h3>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <input type="color" id="couple-color" value="#667eea" style="width: 60px; height: 40px; border: 2px solid #e0e0e0; border-radius: 5px; cursor: pointer;">
+              <span id="color-label" style="font-size: 0.9em; color: #666;">#667eea</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="submit-btn">Добавить пару</button>
+          </form>
+        </div>
+
+        <div class="section" id="couples-list-section" style="display: none;">
+          <h2>Пары в компании</h2>
+          <div id="couples-list"></div>
+        </div>
+      </div>
+
+      <!-- Карта -->
+      <div class="map-container">
+        <div id="map"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно для создания компании -->
+  <div id="company-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Создать новую компанию</h2>
+      <form id="company-form">
+        <input type="text" id="company-name" placeholder="Название компании" required>
+        <textarea id="company-description" placeholder="Описание (необязательно)"></textarea>
+        <button type="submit" class="btn btn-primary">Создать</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
